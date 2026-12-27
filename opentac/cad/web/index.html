@@ -403,6 +403,16 @@
             </label>
             <label>Tail side padding <input id="tail_side_padding_mm" type="number" min="0" step="0.1" value="0.0" /></label>
           </div>
+          <div class="params params--emphasis" role="radiogroup" aria-label="Connector contacts">
+            <label class="check-field" title="The gold fingers are on the bottom face and the stiffener on the top. Choose the face that meets the connector's contacts in the way the sensor will be mounted.">
+              <input type="radio" name="contact_side" value="bottom" checked />
+              Connector contacts on the bottom face
+            </label>
+            <label class="check-field" title="The gold fingers are on the top face (the taxel side) and the stiffener on the bottom. Choose the face that meets the connector's contacts in the way the sensor will be mounted.">
+              <input type="radio" name="contact_side" value="top" />
+              Connector contacts on the top face (taxel side)
+            </label>
+          </div>
         </section>
 
       </aside>
@@ -419,7 +429,7 @@
           <p class="hint">
             Use Line, Rectangle, or Arc to draw the outline, then select the edge
             where the connector tail should exit and press <strong>Set cable edge</strong>
-            (required before Generate).
+            (required before Generate). To use part of an edge, double-click the edge to add a point.
           </p>
           <div id="cable-edge-banner" class="cable-edge-banner" hidden>
             <span>Choose where the connector tail exits: click an edge below and press <strong>Set cable edge</strong>. Generate stays blocked until the cable edge is set.</span>
@@ -736,7 +746,7 @@
           <h2>Getting a board shape</h2>
           <p>Every design starts the same way: get a closed 2D outline into the Board Outline canvas. Draw it, import a DXF or SVG, or unfold an STL — mix and match, or switch mid-project using the Mode switcher.</p>
           <h3>Draw</h3>
-          <p>Use the Line, Rectangle, H/V, and Arc tools to sketch your outline directly. When you're done, <strong>select the edge where the connector tail should exit and click Set cable edge</strong> (it turns orange) — Generate is blocked until this is set, so a stray first stroke can never silently become the connector edge. This isn't just freehand: select a vertex or edge and type an exact <strong>Length</strong> and <strong>Angle</strong> in the fields above the canvas to dimension it precisely, like a real CAD program.</p>
+          <p>Use the Line, Rectangle, H/V, and Arc tools to sketch your outline directly. When you're done, <strong>select the edge where the connector tail should exit and click Set cable edge</strong> (it turns orange) — Generate is blocked until this is set, so a stray first stroke can never silently become the connector edge. This isn't just freehand: select a vertex or edge and type an exact <strong>Length</strong> and <strong>Angle</strong> in the fields above the canvas to dimension it precisely, like a real CAD program. To have the tail leave from part of an edge, double-click the edge to add a point on it, then select the part you want and click Set cable edge.</p>
           <h3>DXF or SVG</h3>
           <p>Upload a closed 2D outline exported from AutoCAD, Fusion 360, Inkscape, Illustrator, or a similar drawing tool, as <code>.dxf</code> or <code>.svg</code>. We automatically pick the <strong>largest closed shape</strong> in the file (in case it contains extra reference geometry) and scale it to millimetres using the file's unit metadata (SVG <code>width</code> / <code>viewBox</code>, or DXF <code>$INSUNITS</code>). Paths, polygons, rectangles, circles and ellipses in an SVG are flattened to the same 0.05&nbsp;mm chord as a DXF. An imported outline has no inherent cable edge — confirm or change it with <strong>Set cable edge</strong> after import.</p>
           <h3>STL</h3>
@@ -784,6 +794,8 @@
           <dl class="help-glossary">
             <dt>Readout board (<code>readout_board</code>)</dt>
             <dd>The OpenTac board the sensor plugs into: 30-pin (up to 15 x 15 taxels, two stacked 16 x 22.8&nbsp;mm boards) or 60-pin (up to 30 x 30, one 37 x 34.3&nbsp;mm board). It sets the connector on the sensor's tail.</dd>
+            <dt>Connector contacts (<code>contact_side</code>)</dt>
+            <dd>Which face of the tail carries the gold fingers that the connector presses on: the bottom (the default) or the top, the taxel side. The right face depends on the connector and on how the sensor is mounted relative to it. The fingers are plain copper on that face only, and the stiffener goes on the other face. Wires on another copper layer change to the contact face through vias in the tail, just before the stiffener. The taxels and the wiring are the same either way.</dd>
             <dt>2 or 4 copper layers (<code>copper_layers</code>)</dt>
             <dd>On 2 layers, columns run on the top copper and rows on the bottom, and every wire travels around the outside of the sensor field to the connector, so the board needs a wiring band around the field. On 4 layers the rows are wired on two inner layers instead: In1 carries each row straight through the field to the connector, in row order, and In2 joins the pieces of rows a notch cuts in two. Rows then need no band, so with a fixed outline more of it holds taxels. Either choice works with either board mode below. A 4-layer board costs more to fabricate.</dd>
             <dt>Grow board to fit wiring (<code>board_mode: "expand"</code>)</dt>
